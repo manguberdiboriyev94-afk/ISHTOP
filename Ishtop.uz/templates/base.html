@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,shrink-to-fit=no">
+    <title>{% block title %}Ishtop.uz{% endblock %}</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+       <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #93918d;">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="https://www.svgrepo.com/show/434907/hammer-and-wrench.svg" width="30" height="30" class="d-inline-block align-top" alt="">
+                Ishtop.uz
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse"
+                data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                {% if user.is_authenticated %}
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                         
+                            <div class="dropdown-menu dropdown-menu-lg-right"
+                                aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="{% url 'article_new' %}">Yangi post</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="{% url 'password_change'%}">Kalit so'zni almashtirish</a>
+                                <div class="dropdown-divider"></div>
+                              
+    </div>
+     <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Chiqish</button>
+</form>
+
+    <button type="button" class="btn btn-info"><a class="dropdown-item" href="{% url 'article_new' %}">Yangi post</a></button>
+                            </div>
+                        </li>
+                    </ul>
+                {% else %}
+                    <form class="form-inline ml-auto">
+                        <a href="{% url 'login' %}" class="btn btn-outline-light">Kirish</a>
+                        <a href="{% url 'signup' %}" class="btn btn-primary ml-2">Ro'yxatdan o'tish</a>
+                    </form>
+                {% endif %}
+            </div>
+        </nav>
+
+        {% if not user.is_authenticated %}
+        <div class="card">
+  <img src="https://img.freepik.com/free-photo/handsome-business-man-engineer-hard-hat-building_1303-21147.jpg?semt=ais_wordcount_boost&w=740&q=80" class="card-img-top" alt="..." style="width: 500px; height: 400px; object-fit: cover;">
+
+  <div class="card-body">
+    <h5 class="card-title">IshTop.uz o'zi nima?</h5>
+    <p class="card-text">Ishtop.uz — bu zamonaviy va ishonchli onlayn platforma bo‘lib, foydalanuvchilarga qulay, tezkor va sifatli xizmat ko‘rsatishni maqsad qilgan. <br> Platforma orqali mijozlar kerakli mahsulot yoki xizmatlarni oson topish, taqqoslash va buyurtma berish imkoniyatiga ega bo‘ladilar.<br> Ishtop.uz innovatsion yondashuv, foydalanuvchi uchun qulay interfeys va yuqori darajadagi xizmat sifati bilan ajralib turadi.</p>
+    <a href="{% url 'signup' %}" class="btn btn-primary ml-2">Ro'yxatdan o'tish</a>
+  </div>
+</div style="margin-top: 20px; justify-content: center; display: flex;">
+        <div class="card">
+  <img src="https://images.stockcake.com/public/5/e/6/5e6fb906-70e0-4ec9-9df9-fb564a8fec74_large/coder-at-work-stockcake.jpg" class="card-img-top" alt="..." style="width: 500px;  height: 400px;  ">
+
+  <div class="card-body">
+    <h5 class="card-title">🔥 IshTop.uz afzalliklari</h5>
+    <p class="card-text">IshTop.uz — bu ish izlovchilar va ish beruvchilarni bir platformada bog‘lovchi zamonaviy onlayn xizmatdir. Loyiha zamon talablariga mos ravishda ishlab chiqilgan bo‘lib, asosiy maqsad — ish topish jarayonini tez, oson va shaffof qilishdir. Bugungi kunda mehnat bozorida eng katta muammolardan biri — ishonchli va qulay platformaning yetishmasligidir. IshTop.uz aynan shu muammoni hal qilish uchun yaratilgan.
+
+Platforma orqali foydalanuvchilar o‘zlariga mos ish o‘rinlarini tezda topishlari, ish beruvchilar esa malakali xodimlarni ortiqcha vaqt va xarajatlarsiz jalb qilishlari mumkin. <br> Platforma orqali mijozlar kerakli mahsulot yoki xizmatlarni oson topish, taqqoslash va buyurtma berish imkoniyatiga ega bo‘ladilar.<br> Ishtop.uz innovatsion yondashuv, foydalanuvchi uchun qulay interfeys va yuqori darajadagi xizmat sifati bilan ajralib turadi.</p>
+    <a href="{% url 'signup' %}" class="btn btn-primary ml-2">Ro'yxatdan o'tish</a>
+  </div>
+</div>
+        <div class="card">
+  <img src="https://media.istockphoto.com/id/1354898581/photo/shot-of-a-young-businessman-using-a-laptop-in-a-modern-office.jpg?s=612x612&w=0&k=20&c=dDDNcvIoG-4VdO01ZlENqODBoNocT434vIFp0duuTZM=" class="card-img-top" alt="..." style="width: 500px;  height: 400px; object-fit: cover; ">
+
+  <div class="card-body">
+    <h5 class="card-title">Keng qamrovli ish o‘rinlari bazasi✔️</h5>
+    <p class="card-text">Platformada turli sohalar bo‘yicha vakansiyalar mavjud: <br>
+    • Ofis ishlari  <br>
+    • Masofaviy (online) ishlar  <br>
+    • Vaqtinchalik va yarim stavkali ishlar <br>
+    • Talabalar uchun ishlar <br>
+    • Mutaxassislik bo‘yicha professional ish o‘rinlari <br>
+    • Platforma foydalanuvchilarga o‘zlariga mos ish o‘rinlarini tez <br>
+    <a href="{% url 'signup' %}" class="btn btn-primary ml-2">Ro'yxatdan o'tish</a>
+  </div>
+</div>
+       
+
+
+<div class="card" aria-hidden="true">
+  <img src="..." class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title placeholder-glow">
+      <span class="placeholder col-6"></span>
+    </h5>
+    <p class="card-text placeholder-glow">
+      <span class="placeholder col-7"></span>
+      <span class="placeholder col-4"></span>
+      <span class="placeholder col-4"></span>
+      <span class="placeholder col-6"></span>
+      <span class="placeholder col-8"></span>
+    </p>
+    <a class="btn btn-primary disabled placeholder col-6" aria-disabled="true"></a>
+  </div>
+</div>
+     
+     {% endif %}
+    
+      {% block content %}
+      {% endblock content %}
+
+   
+       
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+</body>
+</html>
